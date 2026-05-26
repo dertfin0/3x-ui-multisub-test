@@ -22,7 +22,7 @@ panels = [
 
 app = fastapi.FastAPI()
 
-@app.get("/sub/{sub_name}")
+@app.get("/sub/{sub_name}", summary="Get a combined subscription from all servers")
 def split_subs(sub_name: str):
     raw_subs = []
     for subpath in subpaths:
@@ -35,7 +35,7 @@ def split_subs(sub_name: str):
 
     return base64.b64encode(result.encode())
 
-@app.get("/create/{subname}")
+@app.get("/create/{subname}", summary="Create subscription user at all servers")
 def create_user(subname: str):
     for panel in panels:
         req = requests.post(panel["url"] + "api/inbounds/addClient", headers = {
